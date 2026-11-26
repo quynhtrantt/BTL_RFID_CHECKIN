@@ -1,53 +1,77 @@
 #include "app_button.h"
 #include "bsp_button.h"
-#include "stm32f1xx_hal.h"
+#include "app_clock.h"
 
-typedef struct {
-	bool raw,
-	stable,
-	event,
-	holding;
-	uint32_t changed,started; } Button_t;
+#define BUTTON_DEBOUNCE_MS 50U
 
-static Button_t buttons[2];
-void App_Button_Task(void) {
+typedef struct
+{
+    bool raw;
+    bool stable;
+    bool event;
+    uint32_t changed;
+} Button_t;
 
-    bool raw[]={BSP_Button_IsPressed(),BSP_Button2_IsPressed()};
+static Button_t button1;
+static Button_t button2;
 
-    uint32_t now=HAL_GetTick();
-    for(unsigned i=0;i<2;i++)
+void App_Button_Init(void)
+{
+    BSP_Button_Init();
+    button1 = (Button_t){0};
+    button2 = (Button_t){0};
+}
+
+void App_Button_Task(void)
+{
+    uint32_t now = App_Clock_Millis();
+    bool pressed1 = BSP_Button_IsPressed();
+    bool pressed2 = BSP_Button2_IsPressed();
+
+    button1.event = false;
+    button2.event = false;
+
+    if (pressed1 != button1.raw)
     {
-        Button_t *b=&buttons[i]; b->event=false;
-        if(raw[i]!=b->raw)
+        button1.raw = pressed1;
+        button1.changed = now;
+    }
+
+    if ((uint32_t)(now - button1.changed) >= BUTTON_DEBOUNCE_MS)
+    {
+        if (button1.stable != button1.raw)
         {
-        	b->raw=raw[i]; b->changed=now;
+            button1.stable = button1.raw;
+            button1.event = button1.stable;
         }
-        if((uint32_t)(now-b->changed)>=50 && b->stable!=b->raw)
+    }
+
+    if (pressed2 != button2.raw)
+    {
+        button2.raw = pressed2;
+        button2.changed = now;
+    }
+
+    if ((uint32_t)(now - button2.changed) >= BUTTON_DEBOUNCE_MS)
+    {
+        if (button2.stable != button2.raw)
         {
-            b->stable=b->raw; b->holding=b->stable;
-            if(b->stable)
-            {
-            	b->event=true; b->started=now;
-            }
+            button2.stable = button2.raw;
+            button2.event = button2.stable;
         }
     }
 }
-static bool take(unsigned i) {
-	bool e=buttons[i].event;
-	buttons[i].event=false;
-	return e;
+
+bool App_Button_IsPressed(void)
+{
+    bool pressed = button1.event;
+    button1.event = false;
+    return pressed;
 }
-bool App_Button_IsPressed(void) {
-	return take(0);
-}
-bool App_Button2_IsPressed(void) {
-	return take(1);
-}
-bool App_Button_IsHeld(uint32_t ms) {
-    Button_t *b=&buttons[0];
-    if(b->holding && (uint32_t)(HAL_GetTick()-b->started)>=ms)
-    {
-    	b->holding=false; return true;
-    }
-    return false;
+
+bool App_Button2_IsPressed(void)
+{
+    bool pressed = button2.event;
+    button2.event = false;
+    return pressed;
 }

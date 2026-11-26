@@ -1,41 +1,72 @@
 #include "bsp_rfid.h"
 #include "board.h"
 #include "driver_gpio.h"
+#include "driver_spi.h"
 #include "driver_rfid.h"
-#include "stm32f1xx_hal.h"
+#include <string.h>
 
-volatile bool flag_RFID_Scanned = false;
-
-static void bsp_rfid_cs_write(bool state) {
-    Driver_GPIO_Write(RFID_CS_PORT, RFID_CS_PIN, state);
+static void cs_write(bool high)
+{
+    Driver_GPIO_Write(RFID_CS_PORT, RFID_CS_PIN, high);
 }
 
-void BSP_RFID_Init(void) {
-    Driver_GPIO_Write(RFID_RST_PORT, RFID_RST_PIN, false);
-    HAL_Delay(10);
-    Driver_GPIO_Write(RFID_RST_PORT, RFID_RST_PIN, true);
-    HAL_Delay(50);
-
-    Driver_RFID_AssignCS(bsp_rfid_cs_write);
-    Driver_RFID_Init();
-    Driver_RFID_ArmInterrupt();
+static void rst_write(bool high)
+{
+    Driver_GPIO_Write(RFID_RST_PORT, RFID_RST_PIN, high);
 }
 
-bool BSP_RFID_ReadCard(RFID_UID_t *out_card) {
-    return Driver_RFID_ReadCard(out_card);
+void BSP_RFID_Init(void)
+{
+    Driver_GPIO_InitOutput(RFID_CS_PORT, RFID_CS_PIN, true);
+    Driver_GPIO_InitOutput(RFID_RST_PORT, RFID_RST_PIN, true);
+    Driver_GPIO_InitInterruptFalling(RFID_IRQ_PORT, RFID_IRQ_PIN, Driver_RFID_IRQ);
+
+    Driver_SPI_Assign(&hspi1);
+    const Driver_RFID_IO_t io = {
+        .spi = Driver_SPI_Transfer,
+        .cs = cs_write,
+        .rst = rst_write,
+        .tick = HAL_GetTick,
+        .delay = HAL_Delay
+    };
+    Driver_RFID_Init(&io);
 }
 
-void BSP_RFID_ClearInterrupt(void) {
-    Driver_RFID_ClearInterrupt();
+bool BSP_RFID_Ready(void)
+{
+    return Driver_RFID_Ready();
 }
 
-void BSP_RFID_ArmInterrupt(void) {
-    Driver_RFID_ArmInterrupt();
+const char *BSP_RFID_ErrorText(void)
+{
+    return Driver_RFID_ErrorText();
 }
 
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
-    if (GPIO_Pin == RFID_IRQ_PIN)
+BSP_RFID_Status_t BSP_RFID_ReadUID(RFID_UID_t *card)
+{
+    if (!card)
     {
-        flag_RFID_Scanned = true;
+        return BSP_RFID_ERROR;
+    }
+
+    Driver_RFID_UID_t uid;
+    Driver_RFID_Status_t status = Driver_RFID_ReadUID(&uid);
+    switch (status)
+    {
+    case DRIVER_RFID_WAITING:
+        return BSP_RFID_WAITING;
+    case DRIVER_RFID_NO_CARD:
+        return BSP_RFID_NO_CARD;
+    case DRIVER_RFID_OK:
+        if (uid.size == 0 || uid.size > sizeof(card->uid))
+        {
+            return BSP_RFID_ERROR;
+        }
+        memset(card, 0, sizeof(*card));
+        memcpy(card->uid, uid.uid, uid.size);
+        card->size = uid.size;
+        return BSP_RFID_OK;
+    default:
+        return BSP_RFID_ERROR;
     }
 }

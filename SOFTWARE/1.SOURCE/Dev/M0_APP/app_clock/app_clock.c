@@ -1,6 +1,5 @@
 #include "app_clock.h"
-#include "driver_mcp79410.h"
-#include "stm32f1xx_hal.h"
+#include "bsp_eeprom24c04.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -45,7 +44,7 @@ bool App_Clock_Get(uint32_t *stamp) {
         return false;
     for (unsigned attempt = 0; attempt < 3; attempt++)
     {
-        if (!Driver_MCP_ReadRTC(0, r, 7) || !Driver_MCP_ReadRTC(0, &sec, 1))
+        if (!BSP_MCP_ReadRTC(0, r, 7) || !BSP_MCP_ReadRTC(0, &sec, 1))
             return false;
         if (r[0] != sec)
             continue;
@@ -72,34 +71,34 @@ bool App_Clock_Set(const AppDateTime_t *t) {
     uint8_t stop = 0, weekday = (uint8_t)((encode(t) / 86400 + 6) % 7 + 1);
     uint8_t r[] = {bcd(t->second), bcd(t->minute), bcd(t->hour),       (uint8_t)(weekday | 8),
                    bcd(t->day),    bcd(t->month),  bcd(t->year - 2000)};
-    if (!Driver_MCP_WriteRTC(0, &stop, 1))
+    if (!BSP_MCP_WriteRTC(0, &stop, 1))
         return false;
 
-    uint32_t start = HAL_GetTick();
+    uint32_t start = App_Clock_Millis();
     uint8_t status;
     do
     {
-        if (!Driver_MCP_ReadRTC(3, &status, 1))
+        if (!BSP_MCP_ReadRTC(3, &status, 1))
             return false;
-        if ((uint32_t)(HAL_GetTick() - start) > 20)
+        if ((uint32_t)(App_Clock_Millis() - start) > 20)
             return false;
     } while (status & 0x20);
-    if (!Driver_MCP_WriteRTC(0, r, 7))
+    if (!BSP_MCP_WriteRTC(0, r, 7))
         return false;
     r[0] |= 0x80;
-    return Driver_MCP_WriteRTC(0, r, 1);
+    return BSP_MCP_WriteRTC(0, r, 1);
 }
 
 bool App_Clock_Init(void) {
     uint8_t r[7];
     uint32_t stamp;
-    if (!Driver_MCP_ReadRTC(0, r, 7))
+    if (!BSP_MCP_ReadRTC(0, r, 7))
         return false;
     if (r[0] & 0x80)
     {
 
         r[3] |= 8;
-        if (!Driver_MCP_WriteRTC(3, &r[3], 1))
+        if (!BSP_MCP_WriteRTC(3, &r[3], 1))
             return false;
         return App_Clock_Get(&stamp);
     }
@@ -183,4 +182,12 @@ bool App_Clock_FormatFull(uint32_t stamp, char line[20]) {
         year /= 10;
     }
     return true;
+}
+
+uint32_t App_Clock_Millis(void) {
+    return BSP_MCP_GetTick();
+}
+
+bool App_Clock_Elapsed(uint32_t started, uint32_t duration) {
+    return (uint32_t)(App_Clock_Millis() - started) >= duration;
 }

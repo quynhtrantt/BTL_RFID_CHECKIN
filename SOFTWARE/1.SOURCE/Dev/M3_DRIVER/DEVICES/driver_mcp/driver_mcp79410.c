@@ -14,6 +14,10 @@ static bool fail(const char *stage, unsigned addr) {
     return false;
 }
 
+uint32_t Driver_MCP_GetTick(void) {
+    return HAL_GetTick();
+}
+
 const char *Driver_MCP_ErrorText(void) {
     return error;
 }
@@ -61,11 +65,49 @@ bool Driver_MCP_WriteRTC(uint8_t reg, const uint8_t *data, uint16_t len) {
            Driver_MCP_GPIO_Write(RTC_ADDR, reg, (uint8_t *)data, len);
 }
 
+static bool retry_address_nack(uint8_t addr, uint8_t *data, uint16_t len) {
+    bool rtc_ready = Driver_MCP_GPIO_IsReady(RTC_ADDR);
+    if (!rtc_ready && strcmp(Driver_MCP_GPIO_Error(), "AW-NACK") != 0)
+    {
+        snprintf(error, sizeof(error), "BUS %s", Driver_MCP_GPIO_Error());
+        return false;
+    }
+
+    bool eeprom_ready = false;
+    for (unsigned attempt = 0; attempt < 3; attempt++)
+    {
+        HAL_Delay(2);
+        eeprom_ready = Driver_MCP_GPIO_IsReady(EEPROM_ADDR);
+        if (eeprom_ready)
+            break;
+        if (strcmp(Driver_MCP_GPIO_Error(), "AW-NACK") != 0)
+        {
+            snprintf(error, sizeof(error), "BUS %s", Driver_MCP_GPIO_Error());
+            return false;
+        }
+    }
+
+    if (!eeprom_ready)
+    {
+        strcpy(error, rtc_ready ? "RTC OK EE NACK" : "6F/57 deu NACK");
+        return false;
+    }
+    if (!Driver_MCP_GPIO_Read(EEPROM_ADDR, addr, data, len))
+    {
+        snprintf(error, sizeof(error), "RD %s @%02X", Driver_MCP_GPIO_Error(), addr);
+        return false;
+    }
+    strcpy(error, "OK");
+    return true;
+}
+
 bool Driver_MCP_ReadEEPROM(uint8_t addr, uint8_t *data, uint16_t len) {
     if (!data || !len || (uint16_t)addr + len > 128)
         return fail("EE RANGE", addr);
     if (!Driver_MCP_GPIO_Read(EEPROM_ADDR, addr, data, len))
     {
+        if (!strcmp(Driver_MCP_GPIO_Error(), "AW-NACK"))
+            return retry_address_nack(addr, data, len);
         snprintf(error, sizeof(error), "RD %s @%02X", Driver_MCP_GPIO_Error(), addr);
         return false;
     }

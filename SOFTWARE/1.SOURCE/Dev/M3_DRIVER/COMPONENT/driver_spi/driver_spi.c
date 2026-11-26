@@ -1,8 +1,15 @@
 #include "driver_spi.h"
-#include "board.h"
+#include "stm32f1xx_hal.h"
+#include <stddef.h>
 
-uint8_t Driver_SPI_TxRx(uint8_t data) {
-    uint8_t rx_data = 0;
-    HAL_SPI_TransmitReceive(&hspi1, &data, &rx_data, 1, 100);
-    return rx_data;
+static SPI_HandleTypeDef *spi_handle;
+
+void Driver_SPI_Assign(void *handle) {
+    spi_handle = (SPI_HandleTypeDef *)handle;
+}
+
+bool Driver_SPI_Transfer(uint8_t data, uint8_t *received) {
+    if (spi_handle == NULL || received == NULL)
+        return false;
+    return HAL_SPI_TransmitReceive(spi_handle, &data, received, 1, 5) == HAL_OK;
 }

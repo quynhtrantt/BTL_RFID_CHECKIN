@@ -1,69 +1,112 @@
 #include "app_rfid.h"
-#include "bsp_rfid.h"
-#include "bsp_buzzer.h"
 #include <string.h>
 
-extern volatile bool flag_RFID_Scanned;
+static RFID_UID_t card;
+static RFID_UID_t previous;
+static bool enabled;
+static bool present;
+static bool new_card;
+static uint8_t misses;
 
-typedef struct {
-    uint8_t uid[5];
-    uint8_t valid;
-} CardDB_t;
-
-static CardDB_t database[MAX_CARDS] = {
-    {.uid = {0x01, 0x02, 0x03, 0x04, 0x05}, .valid = 1},
-    {.uid = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE}, .valid = 1},
-
-};
-
-void App_RFID_InitDB(void) {
-    for (int i = 0; i < MAX_CARDS; i++)
-        database[i].valid = 0;
+void App_RFID_Init(void)
+{
+    BSP_RFID_Init();
+    memset(&card, 0, sizeof(card));
+    memset(&previous, 0, sizeof(previous));
+    enabled = true;
+    present = false;
+    new_card = false;
+    misses = 0;
 }
 
-uint8_t hardcode_uid_1[5] = {0x12, 0x34, 0x56, 0x78, 0x90};
+bool App_RFID_Ready(void)
+{
+    return BSP_RFID_Ready();
+}
 
-bool App_RFID_HasNewCard(RFID_UID_t *out_card) {
-    if (flag_RFID_Scanned)
+const char *App_RFID_ErrorText(void)
+{
+    return BSP_RFID_ErrorText();
+}
+
+void App_RFID_Start(bool read_again)
+{
+    enabled = true;
+    new_card = false;
+    card.size = 0;
+    misses = 0;
+    if (read_again)
     {
-        bool status = BSP_RFID_ReadCard(out_card);
+        present = false;
+    }
+}
 
-        BSP_RFID_ClearInterrupt();
-        BSP_RFID_ArmInterrupt();
-        flag_RFID_Scanned = false;
+void App_RFID_Stop(void)
+{
+    enabled = false;
+    new_card = false;
+}
 
-        if (status)
+void App_RFID_Task(void)
+{
+    RFID_UID_t uid;
+    BSP_RFID_Status_t status = BSP_RFID_ReadUID(&uid);
+
+    if (status == BSP_RFID_WAITING)
+    {
+        return;
+    }
+    if (status == BSP_RFID_ERROR)
+    {
+        if (!BSP_RFID_Ready())
         {
-
-            return true;
+            present = false;
+            new_card = false;
+            misses = 0;
         }
+        return;
     }
-    return false;
-}
-
-int App_RFID_FindCard(RFID_UID_t *card) {
-    for (int i = 0; i < MAX_CARDS; i++)
+    if (status == BSP_RFID_NO_CARD)
     {
-        if (database[i].valid == 1 && memcmp(database[i].uid, card->uid, card->size) == 0)
-            return i;
-    }
-    return -1;
-}
-
-bool App_RFID_AddCard(RFID_UID_t *card) {
-    for (int i = 0; i < MAX_CARDS; i++)
-    {
-        if (database[i].valid == 0)
+        if (misses < 3U)
         {
-            memcpy(database[i].uid, card->uid, card->size);
-            database[i].valid = 1;
-            return true;
+            misses++;
         }
+        if (misses >= 3U)
+        {
+            present = false;
+        }
+        return;
     }
-    return false;
+
+    bool changed = !present || previous.size != uid.size;
+    if (!changed)
+    {
+        changed = memcmp(previous.uid, uid.uid, uid.size) != 0;
+    }
+    previous = uid;
+    present = true;
+    misses = 0;
+
+    if (enabled && changed)
+    {
+        card = uid;
+        new_card = true;
+    }
 }
 
-void App_RFID_DeleteCard(int index) {
-    if (index >= 0 && index < MAX_CARDS)
-        database[index].valid = 0;
+bool App_RFID_HasNewCard(void)
+{
+    bool event = new_card;
+    new_card = false;
+    return event;
+}
+
+const RFID_UID_t *App_RFID_GetCard(void)
+{
+    if (card.size == 0)
+    {
+        return NULL;
+    }
+    return &card;
 }

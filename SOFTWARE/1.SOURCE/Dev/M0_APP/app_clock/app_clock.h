@@ -9,6 +9,8 @@ typedef struct {
 } AppDateTime_t;
 
 bool App_Clock_Init(void);
+uint32_t App_Clock_Millis(void);
+bool App_Clock_Elapsed(uint32_t started, uint32_t duration);
 bool App_Clock_Get(uint32_t *seconds_since_2000);
 bool App_Clock_Set(const AppDateTime_t *time);
 void App_Clock_Format(uint32_t seconds_since_2000, char line[17]);

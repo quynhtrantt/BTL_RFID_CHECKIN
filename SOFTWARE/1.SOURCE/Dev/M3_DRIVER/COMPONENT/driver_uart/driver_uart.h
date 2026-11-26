@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-bool Driver_UART_Init(void);
+bool Driver_UART_Init(void *handle);
 void Driver_UART_Task(void);
 int Driver_UART_ReadByte(uint8_t *value);
 uint16_t Driver_UART_TxSpace(void);

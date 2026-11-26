@@ -1,18 +1,30 @@
-#include <bsp_mcp/bsp_eeprom24c04.h>
-#include "board.h"
-#include "driver_gpio.h"
+#include "bsp_eeprom24c04.h"
+#include "driver_mcp79410.h"
 
-#include "driver_eeprom24c04.h"
-
-#define EEPROM_ADDR 0xA0
-
-void BSP_EEPROM_Init(void) {
-    Driver_GPIO_Write(EEPROM_WP_PORT, EEPROM_WP_PIN, true);
+bool BSP_MCP_PrepareEEPROM(void) {
+    return Driver_MCP_PrepareEEPROM();
 }
 
-bool BSP_EEPROM_Write(uint16_t addr, uint8_t *data, uint16_t len) {
-    Driver_GPIO_Write(EEPROM_WP_PORT, EEPROM_WP_PIN, false);
-    bool ok = Driver_EEPROM_WritePage(EEPROM_ADDR, addr, data, len);
-    Driver_GPIO_Write(EEPROM_WP_PORT, EEPROM_WP_PIN, true);
-    return ok;
+const char *BSP_MCP_ErrorText(void) {
+    return Driver_MCP_ErrorText();
+}
+
+bool BSP_MCP_ReadEEPROM(uint8_t addr, uint8_t *data, uint16_t len) {
+    return Driver_MCP_ReadEEPROM(addr, data, len);
+}
+
+bool BSP_MCP_WriteEEPROM(uint8_t addr, const uint8_t *data, uint16_t len) {
+    return Driver_MCP_WriteEEPROM(addr, data, len);
+}
+
+bool BSP_MCP_ReadRTC(uint8_t reg, uint8_t *data, uint16_t len) {
+    return Driver_MCP_ReadRTC(reg, data, len);
+}
+
+bool BSP_MCP_WriteRTC(uint8_t reg, const uint8_t *data, uint16_t len) {
+    return Driver_MCP_WriteRTC(reg, data, len);
+}
+
+uint32_t BSP_MCP_GetTick(void) {
+    return Driver_MCP_GetTick();
 }
