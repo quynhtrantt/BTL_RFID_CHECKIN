@@ -1,5 +1,9 @@
 #include "app_rfid.h"
+
 #include <string.h>
+#include "FreeRTOS.h"
+#include "task.h"
+
 
 static RFID_UID_t card;
 static RFID_UID_t previous;
@@ -45,6 +49,19 @@ void App_RFID_Stop(void)
 {
     enabled = false;
     new_card = false;
+}
+
+
+void App_RFID_FreeRtos(void *pvParameters)
+{
+	  (void)pvParameters;
+
+	    for (;;)
+	    {
+	        App_RFID_Task();
+
+	        vTaskDelay(10);
+	    }
 }
 
 void App_RFID_Task(void)

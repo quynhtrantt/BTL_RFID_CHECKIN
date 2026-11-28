@@ -6,6 +6,8 @@
 #include "app_keypad.h"
 #include "app_button.h"
 #include <stddef.h>
+#include "FreeRTOS.h"
+#include "task.h"
 
 typedef enum
 {
@@ -325,6 +327,20 @@ static void State_NewPassword(void)
         App_System_SavePassword(App_Keypad_PasswordValue());
         result();
     }
+}
+
+
+
+void App_Control_FreeRtos(void *pvParameters)
+{
+	  (void)pvParameters;
+
+	    for (;;)
+	    {
+	        App_ControlTask();
+
+	        vTaskDelay(10);
+	    }
 }
 
 void App_ControlTask(void)

@@ -8,6 +8,7 @@
 static char displayed[LCD_ROWS][LCD_COLUMNS];
 static bool display_valid;
 
+
 bool App_LCD_Init(void)
 {
     BSP_LCD_Init();
@@ -81,3 +82,7 @@ void UI_UpdateLine(uint8_t row, const char *text)
     }
     update_line(row, text, true);
 }
+
+
+
+

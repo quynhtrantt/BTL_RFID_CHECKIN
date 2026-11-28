@@ -42,6 +42,18 @@ void App_Keypad_Init(void)
     App_Keypad_ClearPassword();
 }
 
+void App_Keypad_FreeRtos(void *pvParameters)
+{
+	  (void)pvParameters;
+
+	    for (;;)
+	    {
+	        App_Keypad_Task();
+
+	        vTaskDelay(10);
+	    }
+}
+
 void App_Keypad_Task(void)
 {
     char key = BSP_Keypad_Scan();

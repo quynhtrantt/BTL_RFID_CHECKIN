@@ -159,7 +159,7 @@
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="Debug/Dev/M0_APP"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="Debug/Dev/M2_BSP"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry excluding="M1_Sys/app_rtos.c|M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c|M5_test/test_lcd.c|M5_test/test_rfid.c" flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="Dev"/>
+						<entry excluding="M1_Sys/scheduler.c|M1_Sys/app_rtos.c|M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c|M5_test/test_lcd.c|M5_test/test_rfid.c" flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="Dev"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 					</sourceEntries>
 				</configuration>
@@ -317,7 +317,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="M1_Sys/app_rtos.c|M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c|M5_test/test_lcd.c|M2_BSP/bsp_eeprom24c04/bsp_eeprom24c04.c|M5_test/test_rfid.c|M2_BSP/bsp_rtc/bsp_rtc.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Dev"/>
+						<entry excluding="M1_Sys/scheduler.c|M1_Sys/app_rtos.c|M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c|M5_test/test_lcd.c|M2_BSP/bsp_eeprom24c04/bsp_eeprom24c04.c|M5_test/test_rfid.c|M2_BSP/bsp_rtc/bsp_rtc.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Dev"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 					</sourceEntries>

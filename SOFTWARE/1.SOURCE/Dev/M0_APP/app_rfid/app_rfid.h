@@ -12,4 +12,6 @@ void App_RFID_Stop(void);
 bool App_RFID_HasNewCard(void);
 const RFID_UID_t *App_RFID_GetCard(void);
 
+void App_RFID_FreeRtos(void *pvParameters);
+
 #endif

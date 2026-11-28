@@ -25,4 +25,6 @@ AppPasswordStatus_t App_Keypad_PasswordStatus(void);
 const char *App_Keypad_PasswordValue(void);
 const char *App_Keypad_PasswordDisplay(void);
 
+void App_Keypad_FreeRtos(void *pvParameters);
+
 #endif

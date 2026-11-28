@@ -18,6 +18,20 @@ static void system_task(void)
     App_System_Task(App_Keypad_ActivityCount());
 }
 
+
+void App_System_FreeRtos(void *pvParameters)
+{
+	  (void)pvParameters;
+
+	    for (;;)
+	    {
+	    	system_task();
+
+	        vTaskDelay(10);
+	    }
+}
+
+
 tSchedulerTask g_pTaskTable[5] =
 {
     {App_Button_Task,
@@ -36,12 +50,12 @@ tSchedulerTask g_pTaskTable[5] =
 			true
     },
     {system_task,
-    		1U,
+    		10U,
 			0U,
 			true
     },
     {App_ControlTask,
-    		1U,
+    		10U,
 			0U,
 			true
     }
@@ -62,18 +76,29 @@ void App_Init(void)
 {
     App_Button_Init();
     App_Keypad_Init();
-    App_RFID_Init();
     App_LCD_Init();
+   // UI_ShowMessage("STARTING","...");
+   // while(1);
+    App_RFID_Init();
+
     App_System_Init();
     App_Clock_Init();
-    scheduler_init(1000U);
+    //scheduler_init(1000U);
     App_ControlInit();
+
 }
 
 void App_Task(void)
 {
-	App_Button_Init();
-	xTaskCreate(App_Button_FreeRtos, "Task button", 1000, NULL, 1, NULL);
+	App_Init();
+	BaseType_t ret;
+	ret = xTaskCreate(App_Button_FreeRtos, "Task button", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_Keypad_FreeRtos, "Task keypad", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_RFID_FreeRtos, "Task rfid", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_Control_FreeRtos, "Task Control",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_System_FreeRtos, "Task system ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+
 	vTaskStartScheduler();
 	for( ;; );
 

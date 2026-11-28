@@ -76,4 +76,8 @@ bool App_System_CheckPassword(const char *password);
 bool App_System_ChangePassword(const char *password);
 bool App_System_LogAttendance(const AppUser_t *user, uint32_t time);
 bool App_System_ReadLog(unsigned newest_index, AppLog_t *log);
+
+
+
+void App_System_FreeRtos(void *pvParameters);
 #endif

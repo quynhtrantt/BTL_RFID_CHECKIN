@@ -19,7 +19,7 @@ void BSP_RFID_Init(void)
 {
     Driver_GPIO_InitOutput(RFID_CS_PORT, RFID_CS_PIN, true);
     Driver_GPIO_InitOutput(RFID_RST_PORT, RFID_RST_PIN, true);
-    Driver_GPIO_InitInterruptFalling(RFID_IRQ_PORT, RFID_IRQ_PIN, Driver_RFID_IRQ);
+   // Driver_GPIO_InitInterruptFalling(RFID_IRQ_PORT, RFID_IRQ_PIN, Driver_RFID_IRQ);
 
     Driver_SPI_Assign(&hspi1);
     const Driver_RFID_IO_t io = {
