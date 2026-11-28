@@ -1,6 +1,8 @@
 #include "app_button.h"
 #include "bsp_button.h"
 #include "app_clock.h"
+#include "FreeRTOS.h"
+#include "task.h"
 
 #define BUTTON_DEBOUNCE_MS 50U
 
@@ -21,7 +23,17 @@ void App_Button_Init(void)
     button1 = (Button_t){0};
     button2 = (Button_t){0};
 }
+void App_Button_FreeRtos(void *pvParameters)
+{
+    (void)pvParameters;
 
+    for (;;)
+    {
+        App_Button_Task();
+
+        vTaskDelay(10);
+    }
+}
 void App_Button_Task(void)
 {
     uint32_t now = App_Clock_Millis();

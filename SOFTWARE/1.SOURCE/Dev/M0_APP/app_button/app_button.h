@@ -7,5 +7,6 @@ void App_Button_Init(void);
 void App_Button_Task(void);
 bool App_Button_IsPressed(void);
 bool App_Button2_IsPressed(void);
+void App_Button_FreeRtos (void*pvParameters);
 
 #endif

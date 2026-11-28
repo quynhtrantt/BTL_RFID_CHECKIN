@@ -9,20 +9,47 @@
 #include "app_command.h"
 #include "scheduler.h"
 #include "event.h"
+#include "FreeRTOS.h"
+#include "task.h"
+
 
 static void system_task(void)
 {
     App_System_Task(App_Keypad_ActivityCount());
 }
 
-tSchedulerTask g_pTaskTable[6] =
+tSchedulerTask g_pTaskTable[5] =
 {
-    {App_Button_Task,  1U, 0U, true},
-    {App_Keypad_Task,  1U, 0U, true},
-    {App_RFID_Task,    1U, 0U, true},
-    {system_task,      1U, 0U, true},
-    {App_ControlTask,  1U, 0U, true},
-    {App_Command_Task, 1U, 0U, false}
+    {App_Button_Task,
+    		10U,
+			0U,
+			true
+    },
+    {App_Keypad_Task,
+    		10U,
+			0U,
+			true
+    },
+    {App_RFID_Task,
+    		100U,
+			0U,
+			true
+    },
+    {system_task,
+    		1U,
+			0U,
+			true
+    },
+    {App_ControlTask,
+    		1U,
+			0U,
+			true
+    }
+   /* {App_Command_Task,
+    		1U,
+			0U,
+			false
+    }*/
 };
 
 uint32_t g_ui32SchedulerNumTasks = sizeof(g_pTaskTable) / sizeof(g_pTaskTable[0]);
@@ -31,6 +58,7 @@ tEventEntry g_pEventTable[1] = {0};
 uint32_t g_ui32EventNumEvents = 0U;
 
 void App_Init(void)
+
 {
     App_Button_Init();
     App_Keypad_Init();
@@ -44,6 +72,9 @@ void App_Init(void)
 
 void App_Task(void)
 {
-    scheduler_run();
-    event_run();
+	App_Button_Init();
+	xTaskCreate(App_Button_FreeRtos, "Task button", 1000, NULL, 1, NULL);
+	vTaskStartScheduler();
+	for( ;; );
+
 }
