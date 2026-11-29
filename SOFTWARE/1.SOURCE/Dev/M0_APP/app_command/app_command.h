@@ -6,5 +6,6 @@
 bool App_Command_Init(void);
 void App_Command_Task(void);
 int App_Command_Printf(const char *format, ...);
+void App_Command_FreeRtos(void *pvParameters);
 
 #endif

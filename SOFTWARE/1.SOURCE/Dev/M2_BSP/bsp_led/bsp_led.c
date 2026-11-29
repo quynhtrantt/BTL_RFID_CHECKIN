@@ -2,11 +2,8 @@
 #include "board.h"
 #include "driver_gpio.h"
 
-void BSP_LED_Red_Set(bool state) {
-#if BOARD_RED_LED_AVAILABLE
-    Driver_GPIO_Write(LED_RED_PORT, LED_RED_PIN, state);
-#else
-    (void)state;
-#endif
-}
 
+void BSP_LED_Lock_Set(bool state)
+{
+    Driver_GPIO_Write(LED_LOCK_PORT, LED_LOCK_PIN, state);
+}

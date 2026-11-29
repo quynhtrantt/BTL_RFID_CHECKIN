@@ -8,9 +8,12 @@
 #include "app_clock.h"
 #include "app_command.h"
 #include "scheduler.h"
+#include "app_doorlock.h"
 #include "event.h"
 #include "FreeRTOS.h"
 #include "task.h"
+
+
 
 
 static void system_task(void)
@@ -32,7 +35,7 @@ void App_System_FreeRtos(void *pvParameters)
 }
 
 
-tSchedulerTask g_pTaskTable[5] =
+tSchedulerTask g_pTaskTable[6] =
 {
     {App_Button_Task,
     		10U,
@@ -58,12 +61,12 @@ tSchedulerTask g_pTaskTable[5] =
     		10U,
 			0U,
 			true
-    }
-   /* {App_Command_Task,
+    },
+    {App_Command_Task,
     		1U,
 			0U,
 			false
-    }*/
+    }
 };
 
 uint32_t g_ui32SchedulerNumTasks = sizeof(g_pTaskTable) / sizeof(g_pTaskTable[0]);
@@ -77,15 +80,14 @@ void App_Init(void)
     App_Button_Init();
     App_Keypad_Init();
     App_LCD_Init();
-   // UI_ShowMessage("STARTING","...");
-   // while(1);
     App_RFID_Init();
 
     App_System_Init();
     App_Clock_Init();
     //scheduler_init(1000U);
     App_ControlInit();
-
+    App_Command_Init();
+    App_DoorLock_Init(BSP_LED_Lock_Set);
 }
 
 void App_Task(void)
@@ -97,7 +99,8 @@ void App_Task(void)
 	ret = xTaskCreate(App_RFID_FreeRtos, "Task rfid", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 	ret = xTaskCreate(App_Control_FreeRtos, "Task Control",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 	ret = xTaskCreate(App_System_FreeRtos, "Task system ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
-
+	ret = xTaskCreate(App_Command_FreeRtos, "Task command ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_DoorLock_FreeRtosTask, "Taskdoorlock", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
 	vTaskStartScheduler();
 	for( ;; );

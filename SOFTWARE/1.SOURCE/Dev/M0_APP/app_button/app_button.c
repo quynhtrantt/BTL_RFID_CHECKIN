@@ -1,6 +1,7 @@
 #include "app_button.h"
 #include "bsp_button.h"
 #include "app_clock.h"
+#include "app_doorlock.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
@@ -16,12 +17,15 @@ typedef struct
 
 static Button_t button1;
 static Button_t button2;
+static Button_t buttonlock;
 
 void App_Button_Init(void)
 {
     BSP_Button_Init();
     button1 = (Button_t){0};
     button2 = (Button_t){0};
+    buttonlock = (Button_t){0};
+
 }
 void App_Button_FreeRtos(void *pvParameters)
 {
@@ -31,7 +35,12 @@ void App_Button_FreeRtos(void *pvParameters)
     {
         App_Button_Task();
 
-        vTaskDelay(10);
+        if (App_ButtonLock_IsPressed())
+        {
+            App_DoorLock_Open();
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 void App_Button_Task(void)
@@ -39,7 +48,9 @@ void App_Button_Task(void)
     uint32_t now = App_Clock_Millis();
     bool pressed1 = BSP_Button_IsPressed();
     bool pressed2 = BSP_Button2_IsPressed();
+    bool pressedlock = BSP_ButtonLock_IsPressed();
 
+    buttonlock.event = false;
     button1.event = false;
     button2.event = false;
 
@@ -72,6 +83,20 @@ void App_Button_Task(void)
             button2.event = button2.stable;
         }
     }
+    if (pressedlock != buttonlock.raw)
+    {
+        buttonlock.raw = pressedlock;
+        buttonlock.changed = now;
+    }
+
+    if ((uint32_t)(now - buttonlock.changed) >= BUTTON_DEBOUNCE_MS)
+    {
+        if (buttonlock.stable != buttonlock.raw)
+        {
+            buttonlock.stable = buttonlock.raw;
+            buttonlock.event = buttonlock.stable;
+        }
+    }
 }
 
 bool App_Button_IsPressed(void)
@@ -85,5 +110,12 @@ bool App_Button2_IsPressed(void)
 {
     bool pressed = button2.event;
     button2.event = false;
+    return pressed;
+}
+
+bool App_ButtonLock_IsPressed(void)
+{
+    bool pressed = buttonlock.event;
+    buttonlock.event = false;
     return pressed;
 }

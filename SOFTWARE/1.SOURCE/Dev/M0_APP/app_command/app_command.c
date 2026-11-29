@@ -4,6 +4,8 @@
 #include "app_clock.h"
 #include "bsp_uart.h"
 #include <string.h>
+#include "FreeRTOS.h"
+#include "task.h"
 
 #define COMMAND_SIZE 128U
 #define RESPONSE_SPACE 128U
@@ -227,6 +229,18 @@ bool App_Command_Init(void)
     reset_line();
     App_Command_Printf("UART READY 115200 8N1\r\nUSERS | LOGS | TIME | HELP\r\n");
     return ready;
+}
+
+void App_Command_FreeRtos(void *pvParameters)
+{
+	  (void)pvParameters;
+
+	    for (;;)
+	    {
+	        App_Command_Task();
+
+	        vTaskDelay(10);
+	    }
 }
 
 void App_Command_Task(void)

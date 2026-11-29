@@ -5,6 +5,7 @@
 #include "app_clock.h"
 #include "app_keypad.h"
 #include "app_button.h"
+#include "app_doorlock.h"
 #include <stddef.h>
 #include "FreeRTOS.h"
 #include "task.h"
@@ -174,6 +175,8 @@ static void State_Checking(void)
     }
     if (App_System_CheckAttendance() == APP_RESULT_USER_FOUND)
     {
+    	App_DoorLock_Open();
+
         UI_ShowMessage(App_System_Text(0), App_System_Text(1));
         enter(STATE_SHOW_USER);
     }

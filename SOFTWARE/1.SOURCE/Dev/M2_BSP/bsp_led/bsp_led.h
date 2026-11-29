@@ -3,7 +3,6 @@
 
 #include <stdbool.h>
 
-void BSP_LED_Red_Set(bool state);
-void BSP_LED_Green_Set(bool state);
+void BSP_LED_Lock_Set(bool state);
 
 #endif

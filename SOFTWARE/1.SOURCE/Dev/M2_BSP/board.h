@@ -20,6 +20,9 @@ extern UART_HandleTypeDef huart1;
 #define BUTTON_2_PORT GPIOB
 #define BUTTON_2_PIN  GPIO_PIN_13
 
+#define BUTTON_LOCK_PORT GPIOB
+#define BUTTON_LOCK_PIN  GPIO_PIN_14
+
 #define RFID_CS_PORT GPIOA
 #define RFID_CS_PIN GPIO_PIN_4
 #define RFID_RST_PORT GPIOB
@@ -27,9 +30,9 @@ extern UART_HandleTypeDef huart1;
 #define RFID_IRQ_PORT GPIOB
 #define RFID_IRQ_PIN GPIO_PIN_1
 
-#define LED_RED_PORT GPIOB
-#define LED_RED_PIN  GPIO_PIN_15
 
+#define LED_LOCK_PORT GPIOB
+#define LED_LOCK_PIN  GPIO_PIN_15
 
 #define KEYPAD_ROW_PORT GPIOA
 #define KEYPAD_R0_PIN   GPIO_PIN_0
