@@ -1,0 +1,11 @@
+../Dev/M0_APP/app_command/app_command.c:36:13:format_uid	5
+../Dev/M0_APP/app_command/app_command.c:56:13:reset_line	1
+../Dev/M0_APP/app_command/app_command.c:63:13:command_error	1
+../Dev/M0_APP/app_command/app_command.c:69:13:execute_command	22
+../Dev/M0_APP/app_command/app_command.c:148:13:send_response	17
+../Dev/M0_APP/app_command/app_command.c:225:6:App_Command_Init	1
+../Dev/M0_APP/app_command/app_command.c:234:6:App_Command_FreeRtos	1
+../Dev/M0_APP/app_command/app_command.c:246:6:App_Command_Task	19
+../Dev/M0_APP/app_command/app_command.c:315:5:App_Command_Printf	5
+../Dev/M0_APP/app_command/app_command.c:341:6:_putchar	1
+../Dev/M0_APP/app_command/app_command.c:347:5:__io_putchar	2

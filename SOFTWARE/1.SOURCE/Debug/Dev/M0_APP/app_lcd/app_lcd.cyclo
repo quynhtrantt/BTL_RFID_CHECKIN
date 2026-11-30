@@ -1,0 +1,4 @@
+../Dev/M0_APP/app_lcd/app_lcd.c:12:6:App_LCD_Init	1
+../Dev/M0_APP/app_lcd/app_lcd.c:19:13:update_line	13
+../Dev/M0_APP/app_lcd/app_lcd.c:70:6:UI_ShowMessage	1
+../Dev/M0_APP/app_lcd/app_lcd.c:77:6:UI_UpdateLine	2

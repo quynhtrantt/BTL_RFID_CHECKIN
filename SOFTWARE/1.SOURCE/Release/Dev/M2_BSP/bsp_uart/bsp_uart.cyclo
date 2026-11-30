@@ -1,0 +1,5 @@
+../Dev/M2_BSP/bsp_uart/bsp_uart.c:5:6:BSP_UART_Init	1
+../Dev/M2_BSP/bsp_uart/bsp_uart.c:10:6:BSP_UART_Task	1
+../Dev/M2_BSP/bsp_uart/bsp_uart.c:15:5:BSP_UART_ReadByte	1
+../Dev/M2_BSP/bsp_uart/bsp_uart.c:20:10:BSP_UART_TxSpace	1
+../Dev/M2_BSP/bsp_uart/bsp_uart.c:25:6:BSP_UART_Transmit	1

@@ -1,0 +1,10 @@
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:9:13:Driver_MCP_HAL_Error	1
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:10:13:completed	8
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:21:13:pins_idle	4
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:29:13:recover_idle	6
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:61:13:acquire	4
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:69:13:valid	4
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:73:13:probe_addresses	4
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:87:6:Driver_MCP_HAL_Read	7
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:100:6:Driver_MCP_HAL_Write	3
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp_i2c_hal.c:106:6:Driver_MCP_HAL_IsReady	3

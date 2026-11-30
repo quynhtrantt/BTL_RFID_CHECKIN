@@ -1,0 +1,2 @@
+../Dev/M2_BSP/bsp_keypad/bsp_keypad.c:10:6:BSP_Keypad_Init	3
+../Dev/M2_BSP/bsp_keypad/bsp_keypad.c:22:6:BSP_Keypad_Scan	4

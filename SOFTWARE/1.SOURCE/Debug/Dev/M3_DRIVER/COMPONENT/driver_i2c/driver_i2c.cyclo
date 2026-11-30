@@ -1,0 +1,16 @@
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:11:13:HalfBit	3
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:25:13:SCL	1
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:29:13:SDA	1
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:33:13:SDA_Read	1
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:37:13:Bus_Init	2
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:57:13:SCL_Release	3
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:72:13:Start	2
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:87:13:Stop	2
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:100:13:WriteByte	4
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:132:13:ReadByte	5
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:171:13:WriteBytes	3
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:181:6:Driver_I2C_Write	7
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:200:6:Driver_I2C_Mem_Write	8
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:224:13:Driver_I2C_ReadStage	1
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:228:6:Driver_I2C_Mem_Read	13
+../Dev/M3_DRIVER/COMPONENT/driver_i2c/driver_i2c.c:268:6:Driver_I2C_IsReady	4

@@ -1,0 +1,4 @@
+../Dev/M0_APP/app_main.c:19:13:system_task	1
+../Dev/M0_APP/app_main.c:25:6:App_System_FreeRtos	1
+../Dev/M0_APP/app_main.c:77:6:App_Init	1
+../Dev/M0_APP/app_main.c:93:6:App_Task	1

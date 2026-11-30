@@ -1,0 +1,7 @@
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:4:6:BSP_MCP_PrepareEEPROM	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:8:13:BSP_MCP_ErrorText	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:12:6:BSP_MCP_ReadEEPROM	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:16:6:BSP_MCP_WriteEEPROM	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:20:6:BSP_MCP_ReadRTC	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:24:6:BSP_MCP_WriteRTC	0	static
+../Dev/M2_BSP/bsp_mcp/bsp_eeprom24c04.c:28:10:BSP_MCP_GetTick	0	static

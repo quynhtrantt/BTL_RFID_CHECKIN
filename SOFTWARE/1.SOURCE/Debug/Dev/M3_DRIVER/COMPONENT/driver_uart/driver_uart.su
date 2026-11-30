@@ -1,0 +1,9 @@
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:18:13:start_receive	8	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:28:6:Driver_UART_Init	16	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:54:6:Driver_UART_Task	24	static,ignoring_inline_asm
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:93:5:Driver_UART_ReadByte	32	static,ignoring_inline_asm
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:116:10:Driver_UART_TxSpace	8	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:121:6:Driver_UART_Transmit	24	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:135:6:HAL_UART_RxCpltCallback	16	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:157:6:HAL_UART_TxCpltCallback	16	static
+../Dev/M3_DRIVER/COMPONENT/driver_uart/driver_uart.c:166:6:HAL_UART_ErrorCallback	16	static

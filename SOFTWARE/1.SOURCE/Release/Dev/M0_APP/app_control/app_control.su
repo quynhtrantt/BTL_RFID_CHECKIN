@@ -1,0 +1,5 @@
+../Dev/M0_APP/app_control/app_control.c:39:13:enter	8	static
+../Dev/M0_APP/app_control/app_control.c:76:13:result	8	static
+../Dev/M0_APP/app_control/app_control.c:53:13:idle	8	static
+../Dev/M0_APP/app_control/app_control.c:92:6:App_ControlInit	0	static
+../Dev/M0_APP/app_control/app_control.c:330:6:App_ControlTask	16	static

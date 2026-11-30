@@ -1,0 +1,9 @@
+../Dev/M0_APP/app_rfid/app_rfid.c:15:6:App_RFID_Init	1
+../Dev/M0_APP/app_rfid/app_rfid.c:26:6:App_RFID_Ready	1
+../Dev/M0_APP/app_rfid/app_rfid.c:31:13:App_RFID_ErrorText	1
+../Dev/M0_APP/app_rfid/app_rfid.c:36:6:App_RFID_Start	2
+../Dev/M0_APP/app_rfid/app_rfid.c:48:6:App_RFID_Stop	1
+../Dev/M0_APP/app_rfid/app_rfid.c:55:6:App_RFID_FreeRtos	1
+../Dev/M0_APP/app_rfid/app_rfid.c:67:6:App_RFID_Task	12
+../Dev/M0_APP/app_rfid/app_rfid.c:115:6:App_RFID_HasNewCard	1
+../Dev/M0_APP/app_rfid/app_rfid.c:122:19:App_RFID_GetCard	2

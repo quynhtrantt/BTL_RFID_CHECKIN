@@ -1,0 +1,6 @@
+../Dev_V2/M4_MiddleWare/fifo.c:5:6:FIFO_Init	24	static
+../Dev_V2/M4_MiddleWare/fifo.c:28:6:FIFO_Push	32	static,ignoring_inline_asm
+../Dev_V2/M4_MiddleWare/fifo.c:58:6:FIFO_Pop	32	static,ignoring_inline_asm
+../Dev_V2/M4_MiddleWare/fifo.c:88:10:FIFO_Count	32	static,ignoring_inline_asm
+../Dev_V2/M4_MiddleWare/fifo.c:103:10:FIFO_Space	24	static
+../Dev_V2/M4_MiddleWare/fifo.c:113:6:FIFO_Clear	32	static,ignoring_inline_asm
