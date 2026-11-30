@@ -1,0 +1,8 @@
+../Dev/M0_APP/app_uart/app_uart.c:6:6:App_UART_Init	0	static
+../Dev/M0_APP/app_uart/app_uart.c:11:6:App_UART_Task	0	static
+../Dev/M0_APP/app_uart/app_uart.c:16:5:App_UART_ReadByte	0	static
+../Dev/M0_APP/app_uart/app_uart.c:21:10:App_UART_TxSpace	0	static
+../Dev/M0_APP/app_uart/app_uart.c:26:6:App_UART_SendString	8	static
+../Dev/M0_APP/app_uart/app_uart.c:41:5:App_UART_Printf	144	static
+../Dev/M0_APP/app_uart/app_uart.c:65:6:_putchar	16	static
+../Dev/M0_APP/app_uart/app_uart.c:71:5:__io_putchar	16	static

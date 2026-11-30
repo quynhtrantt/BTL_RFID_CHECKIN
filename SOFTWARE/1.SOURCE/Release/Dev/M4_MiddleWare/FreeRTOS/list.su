@@ -1,0 +1,5 @@
+../Dev/M4_MiddleWare/FreeRTOS/list.c:49:6:vListInitialise	0	static
+../Dev/M4_MiddleWare/FreeRTOS/list.c:89:6:vListInitialiseItem	0	static
+../Dev/M4_MiddleWare/FreeRTOS/list.c:105:6:vListInsertEnd	0	static
+../Dev/M4_MiddleWare/FreeRTOS/list.c:139:6:vListInsert	12	static
+../Dev/M4_MiddleWare/FreeRTOS/list.c:217:13:uxListRemove	0	static

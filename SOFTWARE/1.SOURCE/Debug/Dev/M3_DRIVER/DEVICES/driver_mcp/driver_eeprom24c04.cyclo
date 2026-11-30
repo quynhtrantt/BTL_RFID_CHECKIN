@@ -1,0 +1,2 @@
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c:5:6:Driver_EEPROM_WritePage	1
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_eeprom24c04.c:9:6:Driver_EEPROM_Read	1

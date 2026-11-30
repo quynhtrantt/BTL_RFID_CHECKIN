@@ -1,0 +1,3 @@
+../Dev/M0_APP/app_doorlock/app_doorlock.c:18:6:App_DoorLock_Init	16	static
+../Dev/M0_APP/app_doorlock/app_doorlock.c:40:6:App_DoorLock_Open	16	static
+../Dev/M0_APP/app_doorlock/app_doorlock.c:53:6:App_DoorLock_FreeRtosTask	40	static

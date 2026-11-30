@@ -1,0 +1,4 @@
+../Dev/M2_BSP/bsp_button/bsp_button.c:5:6:BSP_Button_Init	8	static
+../Dev/M2_BSP/bsp_button/bsp_button.c:11:6:BSP_Button_IsPressed	8	static
+../Dev/M2_BSP/bsp_button/bsp_button.c:15:6:BSP_Button2_IsPressed	8	static
+../Dev/M2_BSP/bsp_button/bsp_button.c:19:6:BSP_ButtonLock_IsPressed	8	static

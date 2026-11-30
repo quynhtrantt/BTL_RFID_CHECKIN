@@ -1,0 +1,13 @@
+../Dev/M0_APP/app_clock/app_clock.c:6:13:leap	4
+../Dev/M0_APP/app_clock/app_clock.c:10:17:days	3
+../Dev/M0_APP/app_clock/app_clock.c:15:13:valid	11
+../Dev/M0_APP/app_clock/app_clock.c:21:16:bcd	1
+../Dev/M0_APP/app_clock/app_clock.c:25:13:decode	3
+../Dev/M0_APP/app_clock/app_clock.c:32:17:encode	3
+../Dev/M0_APP/app_clock/app_clock.c:41:6:App_Clock_Get	16
+../Dev/M0_APP/app_clock/app_clock.c:68:6:App_Clock_Set	7
+../Dev/M0_APP/app_clock/app_clock.c:92:6:App_Clock_Init	7
+../Dev/M0_APP/app_clock/app_clock.c:121:6:App_Clock_Format	5
+../Dev/M0_APP/app_clock/app_clock.c:150:6:App_Clock_FormatFull	8
+../Dev/M0_APP/app_clock/app_clock.c:187:10:App_Clock_Millis	1
+../Dev/M0_APP/app_clock/app_clock.c:191:6:App_Clock_Elapsed	1

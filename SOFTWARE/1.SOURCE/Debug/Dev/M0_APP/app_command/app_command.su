@@ -1,0 +1,11 @@
+../Dev/M0_APP/app_command/app_command.c:36:13:format_uid	32	static
+../Dev/M0_APP/app_command/app_command.c:56:13:reset_line	4	static
+../Dev/M0_APP/app_command/app_command.c:63:13:command_error	16	static
+../Dev/M0_APP/app_command/app_command.c:69:13:execute_command	32	static
+../Dev/M0_APP/app_command/app_command.c:148:13:send_response	88	static
+../Dev/M0_APP/app_command/app_command.c:225:6:App_Command_Init	16	static
+../Dev/M0_APP/app_command/app_command.c:234:6:App_Command_FreeRtos	16	static
+../Dev/M0_APP/app_command/app_command.c:246:6:App_Command_Task	24	static
+../Dev/M0_APP/app_command/app_command.c:315:5:App_Command_Printf	144	static
+../Dev/M0_APP/app_command/app_command.c:341:6:_putchar	24	static
+../Dev/M0_APP/app_command/app_command.c:347:5:__io_putchar	24	static

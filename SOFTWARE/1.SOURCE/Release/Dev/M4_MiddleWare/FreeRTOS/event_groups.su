@@ -1,0 +1,11 @@
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:145:28:xEventGroupCreate	8	static
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:312:17:xEventGroupWaitBits	32	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:472:17:xEventGroupClearBits	16	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:524:17:xEventGroupGetBitsFromISR	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:547:17:xEventGroupSetBits	24	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:185:17:xEventGroupSync	24	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:650:10:vEventGroupDelete	16	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:748:10:vEventGroupSetBitsCallback	0	static
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:764:10:vEventGroupClearBitsCallback	0	static
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:838:21:uxEventGroupGetNumber	0	static
+../Dev/M4_MiddleWare/FreeRTOS/event_groups.c:868:14:vEventGroupSetNumber	0	static

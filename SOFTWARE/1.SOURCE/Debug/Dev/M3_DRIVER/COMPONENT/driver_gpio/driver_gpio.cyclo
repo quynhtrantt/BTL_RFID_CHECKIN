@@ -1,0 +1,7 @@
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:6:13:enable_clock	4
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:27:6:Driver_GPIO_InitInputPullUp	2
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:38:6:Driver_GPIO_InitOutput	2
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:51:6:Driver_GPIO_InitInterruptFalling	8
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:75:6:Driver_GPIO_Write	1
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:79:6:Driver_GPIO_Read	1
+../Dev/M3_DRIVER/COMPONENT/driver_gpio/driver_gpio.c:83:6:HAL_GPIO_EXTI_Callback	4

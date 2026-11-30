@@ -1,0 +1,5 @@
+../Core/Src/stm32f1xx_it.c:73:6:NMI_Handler	1
+../Core/Src/stm32f1xx_it.c:88:6:HardFault_Handler	1
+../Core/Src/stm32f1xx_it.c:103:6:MemManage_Handler	1
+../Core/Src/stm32f1xx_it.c:118:6:BusFault_Handler	1
+../Core/Src/stm32f1xx_it.c:140:6:USART1_IRQHandler	1

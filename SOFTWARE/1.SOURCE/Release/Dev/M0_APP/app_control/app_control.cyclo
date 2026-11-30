@@ -1,0 +1,5 @@
+../Dev/M0_APP/app_control/app_control.c:39:13:enter	1
+../Dev/M0_APP/app_control/app_control.c:76:13:result	1
+../Dev/M0_APP/app_control/app_control.c:53:13:idle	3
+../Dev/M0_APP/app_control/app_control.c:92:6:App_ControlInit	1
+../Dev/M0_APP/app_control/app_control.c:330:6:App_ControlTask	46

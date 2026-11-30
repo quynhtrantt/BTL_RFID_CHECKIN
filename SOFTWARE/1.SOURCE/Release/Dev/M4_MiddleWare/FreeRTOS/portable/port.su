@@ -1,0 +1,12 @@
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:228:6:SVC_Handler	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:247:13:prvPortStartFirstTask	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:455:6:PendSV_Handler	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:202:13:prvTaskExitError	8	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:182:15:pxPortInitialiseStack	0	static
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:418:6:vPortEndScheduler	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:426:6:vPortEnterCritical	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:443:6:vPortExitCritical	0	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:491:6:SysTick_Handler	8	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:743:32:vPortSetupTimerInterrupt	0	static
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:268:12:xPortStartScheduler	16	static,ignoring_inline_asm
+../Dev/M4_MiddleWare/FreeRTOS/portable/port.c:766:10:vPortValidateInterruptPriority	0	static,ignoring_inline_asm

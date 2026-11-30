@@ -57,6 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define RFID_RST_Pin GPIO_PIN_0
+#define RFID_RST_GPIO_Port GPIOB
+#define RFID_IRQ_Pin GPIO_PIN_1
+#define RFID_IRQ_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

@@ -1,0 +1,9 @@
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:12:13:fail	16	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:25:13:wait_eeprom	16	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:17:10:Driver_MCP_GetTick	0	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:21:13:Driver_MCP_ErrorText	0	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:37:6:Driver_MCP_PrepareEEPROM	16	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:58:6:Driver_MCP_ReadRTC	8	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:63:6:Driver_MCP_WriteRTC	8	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:104:6:Driver_MCP_ReadEEPROM	40	static
+../Dev/M3_DRIVER/DEVICES/driver_mcp/driver_mcp79410.c:118:6:Driver_MCP_WriteEEPROM	32	static
