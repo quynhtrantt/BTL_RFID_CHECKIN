@@ -96,10 +96,13 @@ void App_Task(void)
 	BaseType_t ret;
 	ret = xTaskCreate(App_Button_FreeRtos, "Task button", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 	ret = xTaskCreate(App_Keypad_FreeRtos, "Task keypad", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
-	ret = xTaskCreate(App_RFID_FreeRtos, "Task rfid", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	ret = xTaskCreate(App_RFID_FreeRtos, "Task rfid", configMINIMAL_STACK_SIZE*2, NULL, 1, NULL);
 	ret = xTaskCreate(App_Control_FreeRtos, "Task Control",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 	ret = xTaskCreate(App_System_FreeRtos, "Task system ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
-	ret = xTaskCreate(App_Command_FreeRtos, "Task command ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	//ret = xTaskCreate(App_Command_FreeRtos, "Task command ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	ret = xTaskCreate(App_Command_FreeRtos, "Task command ",512, NULL, 1, NULL); configASSERT(ret == pdPASS);
+
 	ret = xTaskCreate(App_DoorLock_FreeRtosTask, "Taskdoorlock", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
 	vTaskStartScheduler();
