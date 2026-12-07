@@ -1,9 +1,10 @@
 #include "driver_uart.h"
 #include "stm32f1xx_hal.h"
 #include "fifo.h"
+#include "driver_esp.h"
 
 #define UART_RX_SIZE 256U
-#define UART_TX_SIZE 1024U
+#define UART_TX_SIZE 512U
 #define UART_TX_CHUNK 64U
 
 static FIFO_t rx_buffer, tx_buffer;
@@ -134,6 +135,11 @@ bool Driver_UART_Transmit(const uint8_t *data, uint16_t len)
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
 {
+    if (uart->Instance == USART2)
+    {
+        Driver_ESP_RxComplete(uart);
+        return;
+    }
     if (uart != uart_handle || !initialized)
     {
         return;
@@ -156,6 +162,11 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
 
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart)
 {
+    if (uart->Instance == USART2)
+    {
+        Driver_ESP_TxComplete(uart);
+        return;
+    }
     if (uart == uart_handle && initialized)
     {
         tx_complete = true;
@@ -165,6 +176,11 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart)
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
 {
+    if (uart->Instance == USART2)
+    {
+        Driver_ESP_Error(uart);
+        return;
+    }
     if (uart != uart_handle || !initialized)
     {
         return;

@@ -1,0 +1,36 @@
+site_name: Phân tích firmware RFID Check-in
+site_description: Kiến trúc, tính năng và luồng xử lý của STM32F103C8T6
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  language: vi
+  font: false
+  features:
+    - navigation.sections
+    - content.code.copy
+  palette:
+    primary: teal
+    accent: amber
+nav:
+  - Kiến trúc tổng quan: index.md
+  - Tính năng hiện tại: features.md
+  - Chương trình, data flow và task: program.md
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js
+  - assets/mermaid-init.js

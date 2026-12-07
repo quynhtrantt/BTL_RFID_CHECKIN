@@ -9,6 +9,7 @@
 #include "app_command.h"
 #include "scheduler.h"
 #include "app_doorlock.h"
+#include "app_network.h"
 #include "event.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -87,7 +88,8 @@ void App_Init(void)
     //scheduler_init(1000U);
     App_ControlInit();
     App_Command_Init();
-    App_DoorLock_Init(BSP_LED_Lock_Set);
+    configASSERT(App_DoorLock_Init(BSP_LED_Lock_Set));
+    configASSERT(App_Network_Init());
 }
 
 void App_Task(void)
@@ -95,15 +97,23 @@ void App_Task(void)
 	App_Init();
 	BaseType_t ret;
 	ret = xTaskCreate(App_Button_FreeRtos, "Task button", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 	ret = xTaskCreate(App_Keypad_FreeRtos, "Task keypad", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 	ret = xTaskCreate(App_RFID_FreeRtos, "Task rfid", configMINIMAL_STACK_SIZE*2, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 	ret = xTaskCreate(App_Control_FreeRtos, "Task Control",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 	ret = xTaskCreate(App_System_FreeRtos, "Task system ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 	//ret = xTaskCreate(App_Command_FreeRtos, "Task command ",configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
 	ret = xTaskCreate(App_Command_FreeRtos, "Task command ",512, NULL, 1, NULL); configASSERT(ret == pdPASS);
 
 	ret = xTaskCreate(App_DoorLock_FreeRtosTask, "Taskdoorlock", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
+	ret = xTaskCreate(App_Network_FreeRtos, "Network", 384U, NULL, 1, NULL);
+	configASSERT(ret == pdPASS);
 
 	vTaskStartScheduler();
 	for( ;; );

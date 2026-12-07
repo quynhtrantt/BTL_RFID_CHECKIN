@@ -1,0 +1,47 @@
+{
+  "accessControl": {
+    "devices": {
+      "door-01": {
+        "name": "Cửa chính",
+        "lastSeen": 1796433330000,
+        "lockOutput": "off",
+        "lockUpdatedAt": 1796433305300
+      }
+    },
+    "users": {
+      "door-01": {
+        "A125E500": {
+          "name": "Người dùng mẫu",
+          "enabled": true,
+          "updatedAt": 1796433300000
+        }
+      }
+    },
+    "events": {
+      "door-01": {
+        "sample-boot01-0001": {
+          "timestamp": 1796433300000,
+          "type": "access_granted",
+          "uid": "A125E500",
+          "name": "Người dùng mẫu",
+          "direction": "unknown",
+          "openedAt": 1796433300320
+        },
+        "sample-boot01-0002": {
+          "timestamp": 1796433310000,
+          "type": "access_denied",
+          "uid": "DEADBEEF",
+          "name": "",
+          "direction": "unknown",
+          "reason": "Thẻ chưa đăng ký"
+        },
+        "sample-boot01-0003": {
+          "timestamp": 1796433320000,
+          "type": "button_open",
+          "direction": "unknown",
+          "openedAt": 1796433320020
+        }
+      }
+    }
+  }
+}

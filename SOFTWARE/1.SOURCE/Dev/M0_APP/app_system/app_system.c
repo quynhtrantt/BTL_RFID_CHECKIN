@@ -17,8 +17,8 @@ typedef struct
 
 static const ConfiguredUser_t configured_users[] = {
     {{0xA5, 0x25, 0xE5, 0x00}, "Tran Quynh", true},
-    {{0xC7, 0x74, 0xEA, 0xA9}, "Ngoc Cam", true},
-    {{0x00, 0x00, 0x00, 0x00}, "Nguyen thi", false}};
+    {{0xC7, 0x74, 0xEA, 0xA9}, "Thao Nguyen", true},
+    {{0x86, 0x29, 0x15, 0xF8}, "Minh Huyen", true}};
 
 #define USER_NAME_COUNT (sizeof(configured_users) / sizeof(configured_users[0]))
 _Static_assert(USER_NAME_COUNT <= APP_USER_COUNT, "Toi da 8 nguoi");

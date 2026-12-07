@@ -5,6 +5,7 @@
 
 extern SPI_HandleTypeDef hspi1;
 extern UART_HandleTypeDef huart1;
+extern UART_HandleTypeDef huart2;
 
 #define I2C_PORT GPIOB
 #define SCL_PIN  GPIO_PIN_6
@@ -37,8 +38,8 @@ extern UART_HandleTypeDef huart1;
 #define KEYPAD_ROW_PORT GPIOA
 #define KEYPAD_R0_PIN   GPIO_PIN_0
 #define KEYPAD_R1_PIN   GPIO_PIN_1
-#define KEYPAD_R2_PIN   GPIO_PIN_2
-#define KEYPAD_R3_PIN   GPIO_PIN_3
+#define KEYPAD_R2_PIN   GPIO_PIN_11
+#define KEYPAD_R3_PIN   GPIO_PIN_12
 
 #define KEYPAD_COL_PORT GPIOB
 #define KEYPAD_C0_PIN   GPIO_PIN_3

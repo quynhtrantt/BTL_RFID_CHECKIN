@@ -2,6 +2,9 @@
 #include "app_command.h"
 #include "app_system.h"
 #include "app_clock.h"
+#include "app_network.h"
+#include "network_trace.h"
+#include "bsp_esp.h"
 #include "bsp_uart.h"
 #include <string.h>
 #include "FreeRTOS.h"
@@ -239,8 +242,33 @@ void App_Command_FreeRtos(void *pvParameters)
 	    {
 	        App_Command_Task();
 
-	        vTaskDelay(10);
+	        vTaskDelay(pdMS_TO_TICKS(1U));
 	    }
+}
+
+static void send_esp_trace(unsigned budget)
+{
+    for (unsigned i = 0; i < budget; i++)
+    {
+        char text[144];
+        if (BSP_UART_TxSpace() < sizeof(text)) return;
+        uint32_t lost_tx, lost_rx;
+        size_t length;
+        if (BSP_ESP_TraceLost(&lost_tx, &lost_rx))
+        {
+            int n = snprintf(text, sizeof(text), "[ESP TRACE LOST] TX=%lu RX=%lu\r\n",
+                             (unsigned long)lost_tx, (unsigned long)lost_rx);
+            if (n < 0 || (unsigned)n >= sizeof(text)) return;
+            length = (size_t)n;
+        }
+        else
+        {
+            EspTraceChunk_t chunk;
+            if (!BSP_ESP_TracePop(&chunk)) return;
+            length = NetworkTrace_Format(chunk.direction, chunk.data, chunk.length, text, sizeof(text));
+        }
+        if (length != 0U) BSP_UART_Transmit((const uint8_t *)text, (uint16_t)length);
+    }
 }
 
 void App_Command_Task(void)
@@ -249,6 +277,7 @@ void App_Command_Task(void)
     if (reply != REPLY_NONE)
     {
         send_response();
+        send_esp_trace(2U);
         return;
     }
     for (unsigned i = 0; i < RX_BUDGET; i++)
@@ -310,6 +339,15 @@ void App_Command_Task(void)
         }
     }
     send_response();
+    send_esp_trace(4U);
+    if (reply == REPLY_NONE && BSP_UART_TxSpace() >= 80U)
+    {
+        char log[64];
+        if (App_Network_PopLog(log, sizeof(log)))
+        {
+            App_Command_Printf("%s\r\n", log);
+        }
+    }
 }
 
 int App_Command_Printf(const char *format, ...)

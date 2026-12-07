@@ -1,0 +1,4 @@
+/dist/
+/.firebase/
+/test-artifacts/
+/node_modules/

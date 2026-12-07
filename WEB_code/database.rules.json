@@ -1,0 +1,17 @@
+{
+    "rules":  {
+                  ".read":  false,
+                  ".write":  false,
+                  "accessControl":  {
+                                        ".read":  true,
+                                        ".write":  true,
+                                        "events":  {
+                                                       "door-01":  {
+                                                                       ".indexOn":  [
+                                                                                        "timestamp"
+                                                                                    ]
+                                                                   }
+                                                   }
+                                    }
+              }
+}

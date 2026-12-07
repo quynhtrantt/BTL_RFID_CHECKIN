@@ -1,0 +1,7 @@
+PUT /accessControl/events/door-01/manual-at-001.json HTTP/1.1
+Host: test-a2bf5-default-rtdb.asia-southeast1.firebasedatabase.app
+Content-Type: application/json
+Content-Length: 131
+Connection: close
+
+{"timestamp":{".sv":"timestamp"},"type":"access_denied","uid":"DEADBEEF","name":"TEST AT","direction":"unknown","reason":"TEST AT"}

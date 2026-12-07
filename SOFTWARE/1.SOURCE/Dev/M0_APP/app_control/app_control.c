@@ -6,6 +6,7 @@
 #include "app_keypad.h"
 #include "app_button.h"
 #include "app_doorlock.h"
+#include "app_network.h"
 #include <stddef.h>
 #include "FreeRTOS.h"
 #include "task.h"
@@ -38,6 +39,21 @@ static AppState_t state;
 static AdminAction_t action;
 static uint32_t timer;
 static uint32_t result_ms;
+static uint32_t scan_seconds;
+static bool scan_clock_valid;
+
+static void publish_scan(AppResult_t result)
+{
+    const RFID_UID_t *card = App_RFID_GetCard();
+    if (card == NULL) return;
+    NetworkScanResult_t outcome = NETWORK_SCAN_UNKNOWN;
+    if (result == APP_RESULT_USER_FOUND) outcome = NETWORK_SCAN_ACCEPTED;
+    else if (result == APP_RESULT_UNSUPPORTED_UID) outcome = NETWORK_SCAN_UNSUPPORTED;
+    else if (result == APP_RESULT_RTC_ERROR) outcome = NETWORK_SCAN_RTC_ERROR;
+    App_Network_QueueScan(card->uid, card->size,
+        result == APP_RESULT_USER_FOUND ? App_System_Text(0) : NULL,
+        outcome, scan_seconds, scan_clock_valid);
+}
 
 static void enter(AppState_t next)
 {
@@ -155,13 +171,16 @@ static void State_Idle(void)
     }
     else if (App_RFID_HasNewCard())
     {
-        if (App_System_PrepareAttendance())
+        bool prepared = App_System_PrepareAttendance();
+        scan_clock_valid = App_Clock_Get(&scan_seconds);
+        if (prepared)
         {
             UI_ShowMessage("Dang kiem tra...", NULL);
             enter(STATE_CHECKING);
         }
         else
         {
+            publish_scan(APP_RESULT_UNSUPPORTED_UID);
             result();
         }
     }
@@ -173,7 +192,9 @@ static void State_Checking(void)
     {
         return;
     }
-    if (App_System_CheckAttendance() == APP_RESULT_USER_FOUND)
+    AppResult_t checked = App_System_CheckAttendance();
+    publish_scan(checked);
+    if (checked == APP_RESULT_USER_FOUND)
     {
     	App_DoorLock_Open();
 

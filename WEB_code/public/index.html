@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <meta name="description" content="Giám sát RFID Access Control: lượt truy cập, trạng thái thiết bị và lịch sử một cửa.">
+  <title>Access Control · Giám sát cửa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b7269'/%3E%3Cpath d='M13 31V9h14v22M22 20h1' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <svg class="icon-defs" aria-hidden="true"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4M11 17h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21h14M7 21V3h10v18M13 12h1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Zm0 6v5m0 3h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m4 10v-3a6 6 0 0 0-4-5"/></symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark"><svg class="icon"><use href="#i-door"/></svg></span><span>ACCESS<span class="brand-small">CONTROL SYSTEM</span></span></a>
+    <p class="nav-caption">KHÔNG GIAN GIÁM SÁT</p>
+    <nav aria-label="Điều hướng chính">
+      <a href="#overview" class="nav-link active" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>Tổng quan</a>
+      <a href="#history" class="nav-link" data-view="history"><svg class="icon"><use href="#i-clock"/></svg>Lịch sử truy cập</a>
+      <a href="#users" class="nav-link" data-view="users"><svg class="icon"><use href="#i-card"/></svg>Thẻ người dùng</a>
+      <a href="#device" class="nav-link" data-view="device"><svg class="icon"><use href="#i-device"/></svg>Thiết bị</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="version-tag">PHIÊN BẢN 1.0</span><p>Một cửa. Mọi lượt truy cập.<br>Theo dõi tại một nơi.</p><div class="account"><span class="avatar">GS</span><div><strong id="account-name">Người giám sát</strong><span id="account-role">Chế độ mô phỏng</span></div></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Hệ thống <span>/</span> Cửa chính</span><div class="top-actions"><span class="badge demo-badge" id="mode-badge">Mô phỏng</span><button class="button small" id="live-button">Kết nối Firebase</button><button class="button small" id="demo-button" hidden>Về mô phỏng</button><button class="button small" id="logout-button" hidden>Đăng xuất</button></div></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><p class="eyebrow">RFID ACCESS CONTROL</p><h1 id="page-title">Tổng quan hệ thống</h1><p id="page-description">Theo dõi lượt truy cập và trạng thái cửa của bạn.</p></div><button class="button primary" id="export-button"><svg class="icon"><use href="#i-download"/></svg>Xuất Excel</button></div>
+      <div class="notice" id="mode-notice"><strong>Dữ liệu mô phỏng</strong><span>Không phản ánh thiết bị thật và không gửi lệnh mở khóa.</span><button class="text-button" id="sample-button">Thêm lượt mẫu</button></div>
+      <div class="message error" id="error-banner" role="alert" hidden></div>
+      <div class="message" id="warning-banner" role="status" hidden></div>
+      <form id="filters" class="filter-bar">
+        <div class="date-fields"><label>Từ ngày<input type="date" id="date-from" required></label><span class="date-divider">đến</span><label>Đến ngày<input type="date" id="date-to" required></label></div>
+        <div class="filter-actions"><button type="button" class="button small" id="today-button">Hôm nay</button><button type="button" class="button small" id="week-button">7 ngày</button><button class="button small dark" type="submit">Áp dụng</button><span class="muted">Giờ Việt Nam · UTC+7</span></div>
+      </form>
+      <p class="range-summary" id="range-summary"></p>
+      <section id="view-overview" class="view" aria-label="Tổng quan">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Lượt thẻ hợp lệ</span><span class="stat-icon green"><svg class="icon"><use href="#i-check"/></svg></span></div><strong id="stat-granted">—</strong><p>Được chấp nhận tại thiết bị</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Lượt bị từ chối</span><span class="stat-icon red"><svg class="icon"><use href="#i-alert"/></svg></span></div><strong id="stat-denied">—</strong><p>Thẻ không đủ điều kiện truy cập</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Thẻ đã truy cập</span><span class="stat-icon blue"><svg class="icon"><use href="#i-users"/></svg></span></div><strong id="stat-unique">—</strong><p>Số UID hợp lệ khác nhau</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Mở bằng nút</span><span class="stat-icon amber"><svg class="icon"><use href="#i-door"/></svg></span></div><strong id="stat-buttons">—</strong><p>Không gắn với thẻ người dùng</p></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel door-panel"><div class="panel-heading"><h2>Cửa chính</h2><span class="badge" id="device-badge">Chưa có dữ liệu</span></div><div class="door-visual"><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M25 139h170" class="door-ground"/><rect x="66" y="20" width="88" height="119" rx="4" class="door-frame"/><path d="M75 139V28h70v111" class="door-leaf"/><rect x="124" y="76" width="9" height="18" rx="3" class="door-handle"/><path d="M49 48c-9 11-9 26 0 37m-12-46c-15 17-15 40 0 57" class="door-signal"/></svg></div><div class="door-label"><span class="muted">Đầu ra khóa</span><strong id="lock-state">Chưa có dữ liệu</strong></div><p class="door-help">Trạng thái đầu ra PB15, chưa có cảm biến xác nhận cửa mở/đóng thực tế.</p><dl class="device-brief"><div><dt>Nhận tín hiệu cuối</dt><dd id="last-seen">—</dd></div><div><dt>Mở theo thẻ đã ghi nhận</dt><dd id="card-openings">—</dd></div></dl></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Nhịp truy cập</h2><p>Tổng lượt theo giờ trong khoảng ngày đã chọn</p></div><span class="mini-label">00–23H</span></div><div class="chart-legend"><span><i class="legend-dot granted"></i>Hợp lệ</span><span><i class="legend-dot denied"></i>Từ chối</span><span><i class="legend-dot button-event"></i>Nút mở</span></div><svg id="activity-chart" viewBox="0 0 720 240" role="img" aria-label="Biểu đồ số lượt truy cập theo giờ"></svg><p id="chart-empty" class="muted" hidden>Chưa có sự kiện trong khoảng ngày đã chọn.</p></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Hoạt động gần đây</h2><p>Các sự kiện mới nhất trong khoảng đã chọn</p></div><a class="text-button" href="#history">Xem lịch sử</a></div><div id="recent-events" class="recent-events"></div></article>
+        <p class="footnote">Lượt quẹt không tự xác định chiều vào/ra hoặc số người đang ở bên trong.</p>
+      </section>
+      <section id="view-history" class="view" hidden aria-label="Lịch sử truy cập">
+        <article class="panel history-panel"><div class="panel-heading"><div><h2>Nhật ký truy cập</h2><p>Thẻ hợp lệ, lượt bị từ chối và mở khóa bằng nút.</p></div><span class="badge neutral" id="event-count">0 sự kiện</span></div><div class="table-toolbar"><label class="search-field"><span>Tìm kiếm</span><input id="search-input" type="search" placeholder="Tên, UID hoặc lý do…" autocomplete="off"></label><label>Loại sự kiện<select id="type-filter"><option value="all">Tất cả sự kiện</option><option value="access_granted">Thẻ hợp lệ</option><option value="access_denied">Thẻ bị từ chối</option><option value="button_open">Mở bằng nút</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Người dùng / UID</th><th>Sự kiện</th><th>Mở đầu ra lúc</th><th>Lý do</th></tr></thead><tbody id="history-rows"></tbody></table></div><div class="pagination"><span id="page-summary">—</span><div><label class="page-size">Mỗi trang<select id="page-size"><option>10</option><option>25</option><option>50</option></select></label><button id="prev-button" class="button small">Trước</button><button id="next-button" class="button small">Sau</button></div></div></article>
+      </section>
+      <section id="view-users" class="view" hidden aria-label="Thẻ người dùng"><article class="panel"><div class="panel-heading"><div><h2>Danh sách thẻ trên thiết bị</h2><p>Dữ liệu đăng ký gần nhất được đồng bộ; không phụ thuộc bộ lọc ngày.</p></div><span class="badge neutral" id="user-count">0 thẻ</span></div><div class="table-scroll"><table><thead><tr><th>Người dùng</th><th>UID</th><th>Trạng thái</th><th>Đồng bộ lúc</th></tr></thead><tbody id="user-rows"></tbody></table></div></article><div class="roadmap"><span class="mini-label">PHIÊN BẢN TIẾP THEO</span><h2>Quẹt thẻ ở cửa. Nhập thông tin trên web.</h2><p>Thêm người dùng, đổi mật khẩu và xóa thẻ sẽ dành cho admin khi thiết bị hỗ trợ nhận và xác nhận lệnh. Bản hiện tại chỉ giám sát.</p></div></section>
+      <section id="view-device" class="view" hidden aria-label="Thiết bị"><article class="panel"><div class="panel-heading"><div><h2>Thông tin thiết bị</h2><p>Một bộ Access Control · Cửa chính</p></div><span class="badge neutral">STM32 + ESP8266</span></div><dl class="device-details" id="device-details"></dl></article><article class="panel connection-panel"><h2>Kết nối và chất lượng dữ liệu</h2><p id="connection-description">Đang dùng dữ liệu mô phỏng, chưa kết nối thiết bị thật.</p><p>Online được xác định từ heartbeat thiết bị, không phải từ kết nối trình duyệt tới Firebase. Thiết bị được coi offline sau 45 giây không có heartbeat.</p></article></section>
+      <footer class="footer"><span>ACCESS CONTROL <span class="muted">/ Một cửa · v1.0</span></span><span id="sync-label">Chưa tải dữ liệu</span></footer>
+    </main>
+  </div>
+  <dialog id="login-dialog" aria-labelledby="login-title"><form id="login-form"><div class="dialog-heading"><h2 id="login-title">Kết nối dữ liệu thật</h2><button type="button" class="close-button" id="close-dialog" aria-label="Đóng">×</button></div><p>Đăng nhập bằng tài khoản Firebase đã được cấp quyền giám sát.</p><div class="message" id="config-message" hidden>Điền Firebase Web config trong <code>public/config.js</code> trước khi kết nối. Dùng cấu hình đúng project Firebase mà bạn đã chọn.</div><label>Email<input type="email" id="login-email" autocomplete="username" required></label><label>Mật khẩu tài khoản web<input type="password" id="login-password" autocomplete="current-password" required minlength="6"></label><p class="muted">Đây là tài khoản web, không phải mật khẩu 6 số trên keypad.</p><p id="login-error" class="error-text" role="alert"></p><button class="button primary full" id="login-submit" type="submit">Đăng nhập và giám sát</button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><div class="noscript">Cần bật JavaScript để xem dữ liệu giám sát.</div></noscript>
+</body>
+</html>

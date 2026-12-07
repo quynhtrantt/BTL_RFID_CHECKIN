@@ -1,0 +1,54 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "accessControl": {
+      "roles": {
+        "$uid": { ".read": "auth != null && auth.uid == $uid", ".write": false }
+      },
+      "devices": {
+        "door-01": {
+          ".read": "auth != null && (root.child('accessControl/roles').child(auth.uid).val() == 'viewer' || root.child('accessControl/roles').child(auth.uid).val() == 'admin')",
+          ".write": "auth != null && auth.token.device_id == 'door-01' && newData.exists()",
+          ".validate": "newData.hasChildren(['name', 'lastSeen', 'lockOutput', 'lockUpdatedAt'])",
+          "name": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "lastSeen": { ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 5000" },
+          "lockOutput": { ".validate": "newData.val() == 'on' || newData.val() == 'off' || newData.val() == 'unknown'" },
+          "lockUpdatedAt": { ".validate": "newData.isNumber() && newData.val() >= 946684800000 && newData.val() <= now + 5000" },
+          "$other": { ".validate": false }
+        }
+      },
+      "events": {
+        "door-01": {
+          ".read": "auth != null && (root.child('accessControl/roles').child(auth.uid).val() == 'viewer' || root.child('accessControl/roles').child(auth.uid).val() == 'admin')",
+          ".indexOn": ["timestamp"],
+          "$eventId": {
+            ".write": "auth != null && auth.token.device_id == 'door-01' && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['type', 'timestamp', 'direction']) && (newData.child('type').val() == 'button_open' || newData.hasChild('uid'))",
+            "type": { ".validate": "newData.val() == 'access_granted' || newData.val() == 'access_denied' || newData.val() == 'button_open'" },
+            "timestamp": { ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 946684800000 && newData.val() <= now + 5000" },
+            "uid": { ".validate": "newData.isString() && ((newData.parent().child('type').val() == 'button_open' && newData.val() == '') || (newData.parent().child('type').val() == 'access_granted' && newData.val().matches(/^[0-9A-F]{8}$/)) || (newData.parent().child('type').val() == 'access_denied' && newData.val().matches(/^([0-9A-F]{2}){4,10}$/)))" },
+            "name": { ".validate": "newData.isString() && newData.val().length <= 80" },
+            "reason": { ".validate": "newData.isString() && newData.val().length <= 160" },
+            "direction": { ".validate": "newData.val() == 'in' || newData.val() == 'out' || newData.val() == 'unknown'" },
+            "openedAt": { ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.parent().child('type').val() != 'access_denied' && newData.val() >= newData.parent().child('timestamp').val() && newData.val() <= newData.parent().child('timestamp').val() + 60000" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
+      "users": {
+        "door-01": {
+          ".read": "auth != null && (root.child('accessControl/roles').child(auth.uid).val() == 'viewer' || root.child('accessControl/roles').child(auth.uid).val() == 'admin')",
+          "$uid": {
+            ".write": "auth != null && auth.token.device_id == 'door-01' && $uid.matches(/^[0-9A-F]{8}$/)",
+            ".validate": "newData.hasChildren(['name','enabled','updatedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 80" },
+            "enabled": { ".validate": "newData.isBoolean()" },
+            "updatedAt": { ".validate": "newData.isNumber() && newData.val() >= 946684800000 && newData.val() <= now + 5000" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
